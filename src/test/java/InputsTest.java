@@ -9,7 +9,6 @@ import org.testng.annotations.Test;
 import org.testng.asserts.SoftAssert;
 
 import java.time.Duration;
-import java.util.List;
 
 public class InputsTest {
     WebDriver driver;
@@ -27,7 +26,7 @@ public class InputsTest {
     public void checkInputs() {
         SoftAssert softAssert = new SoftAssert();
         driver.get("https://the-internet.herokuapp.com/inputs");
-        driver.findElement(By.tagName("input")).sendKeys("test");
+        driver.findElement(By.tagName("input")).sendKeys("1.test");
         softAssert.assertEquals(driver.findElement(By.tagName("input")).getAttribute("value"), "", "Input should be empty");
         driver.findElement(By.tagName("input")).clear();
         driver.findElement(By.tagName("input")).sendKeys("*?&");
